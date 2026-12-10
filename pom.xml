@@ -12,6 +12,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>lab-1</module>
+        <module>lab-2</module>
     </modules>
 
     <properties>
@@ -19,6 +20,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.assembly.plugin.version>3.8.0</maven.assembly.plugin.version>
         <junit.version>6.1.0</junit.version>
+        <flyway.version>12.8.1</flyway.version>
+        <spring.dependencies.version>4.1.2</spring.dependencies.version>
     </properties>
 
     <dependencyManagement>
@@ -30,6 +33,27 @@
                 <version>${junit.version}</version>
                 <scope>test</scope>
             </dependency>
+
+            <dependency>
+                <groupId>org.flywaydb</groupId>
+                <artifactId>flyway-core</artifactId>
+                <version>${flyway.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.flywaydb</groupId>
+                <artifactId>flyway-database-postgresql</artifactId>
+                <version>${flyway.version}</version>
+            </dependency>
+
+            <!--  все версии зависимостей spring в одном пакете -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring.dependencies.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 

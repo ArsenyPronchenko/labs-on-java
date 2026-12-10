@@ -1,0 +1,26 @@
+version: '3.8'
+
+volumes:
+  postgres_data:
+  # some configs
+
+services:
+  postgres:
+    image: postgres:18
+    restart: no
+    environment:
+      POSTGRES_DB: lab-2-db
+      POSTGRES_USER: ${DATABASE_USERNAME}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+    ports:
+      - "5433:5432" # for debug для подключения вне docker network (2 часа драки, а просто забыл про локальный postgres)
+    command: ["postgres", "-c", "log_statement=all"] # for debug логирование всех запросов
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init-db.sql
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U test -d lab-2-db" ]
+      interval: 10s
+      retries: 5
+      start_period: 30s
+      timeout: 10s

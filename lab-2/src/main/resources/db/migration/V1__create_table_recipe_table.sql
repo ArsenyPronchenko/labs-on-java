@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS recipe_table
+(
+    id INTEGER PRIMARY KEY,
+    name VARCHAR(256) NOT NULL UNIQUE,
+    calories INTEGER NOT NULL
+);
