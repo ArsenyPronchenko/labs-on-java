@@ -15,7 +15,7 @@ import java.util.stream.StreamSupport;
  */
 @Service
 @RequiredArgsConstructor
-public class RecipeServiceComplete implements RecipeService {
+public class RecipeServiceImpl implements RecipeService {
 
     private final RecipeRepository repository;
 
