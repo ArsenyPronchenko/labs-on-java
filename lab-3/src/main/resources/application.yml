@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: pronchenko-labs
+  web:
+    error:
+      include-stacktrace: never
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5433/lab-2-db
+    username: test
+    password: test
+    hikari:
+      schema: jbcd_lab2
+  flyway:
+    enabled: true
+    schemas: jbcd_lab2
+    default-schema: jbcd_lab2
+    validate-on-migrate: true
+    validate-migration-naming: true
+    clean-disabled: true
+    postgresql:
+      transactional-lock: false
+
+logging:
+  level:
+    root: INFO
+    com.karandashov: DEBUG
